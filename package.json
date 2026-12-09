@@ -1,0 +1,9 @@
+{
+  "name": "worktree-demo",
+  "version": "1.0.0",
+  "description": "Lightweight date formatting and parsing utilities",
+  "type": "module",
+  "scripts": {
+    "test": "node --test"
+  }
+}
