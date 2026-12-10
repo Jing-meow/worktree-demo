@@ -13,7 +13,12 @@ export function calculateSubtotal(items) {
   if (!Array.isArray(items)) {
     throw new TypeError('items must be an array');
   }
-  return items.reduce((sum, item) => sum + item.price * item.quantity, 0);
+  return items.reduce((sum, item) => {
+    if (item.price < 0 || item.quantity < 0) {
+      throw new RangeError('item price and quantity must be non-negative');
+    }
+    return sum + item.price * item.quantity;
+  }, 0);
 }
 
 /**
@@ -22,8 +27,7 @@ export function calculateSubtotal(items) {
  */
 export function calculateCartTotal(items) {
   const subtotal = calculateSubtotal(items);
-  // BUG: 满 100 减 20 写成了严格大于 >，刚好 100 元未享受满减；且未拦截负数价格/数量
-  const discount = subtotal > FULL_REDUCTION_THRESHOLD ? FULL_REDUCTION_AMOUNT : 0;
+  const discount = subtotal >= FULL_REDUCTION_THRESHOLD ? FULL_REDUCTION_AMOUNT : 0;
   const total = subtotal - discount;
   return {
     subtotal: Number(subtotal.toFixed(2)),
