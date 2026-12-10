@@ -1,0 +1,13 @@
+{
+  "name": "worktree-demo",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "E-commerce cart and billing utilities demo",
+  "scripts": {
+    "test": "node --test"
+  },
+  "dependencies": {
+    "moment": "^2.30.1"
+  }
+}
